@@ -1,0 +1,35 @@
+.globalDragOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+
+  .dragContent {
+    background: white;
+    border-radius: 16px;
+    padding: 60px 80px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border: 2px dashed #40a9ff;
+    max-width: 400px;
+
+    .dragIcon {
+      font-size: 80px;
+      margin-bottom: 16px;
+      color: #40a9ff;
+    }
+
+    .dragText {
+      font-size: 18px;
+      font-weight: 500;
+      color: #262626;
+    }
+  }
+} 

@@ -1,0 +1,192 @@
+.alertRulesConfig {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e8e8e8;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  min-height: 28px;
+}
+
+.searchContainer {
+  position: relative;
+  width: 100%;
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 8px 36px 8px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #262626;
+  background-color: #fff;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  
+  &:focus {
+    border-color: #1890ff;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+  }
+  
+  &::placeholder {
+    color: #bfbfbf;
+  }
+}
+
+.searchIcon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8c8c8c;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.content {
+  flex: 1;
+  padding: 16px 0; /* 去掉左右padding，只保留上下padding */
+  overflow-y: auto;
+  width: 100%; /* 确保内容区域占满宽度 */
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #8c8c8c;
+}
+
+.emptyIcon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.emptyText {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.emptyHint {
+  font-size: 14px;
+  color: #bfbfbf;
+}
+
+.fieldSection {
+  margin-bottom: 24px;
+  width: 100%; /* 确保字段区域占满宽度 */
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.fieldHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 20px 12px 20px; /* 左右margin替代content的padding */
+  padding: 8px 12px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border-left: 3px solid #1890ff;
+  width: calc(100% - 40px); /* 减去左右margin的宽度 */
+  box-sizing: border-box; /* 包含padding和border在宽度内 */
+}
+
+.fieldName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #262626;
+}
+
+.addRuleButton,
+.addOrButton {
+  padding: 4px 12px;
+  border: 1px solid #1890ff;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #1890ff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background-color: #1890ff;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(24, 144, 255, 0.3);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.addOrButton {
+  border-color: #52c41a;
+  color: #52c41a;
+  
+  &:hover {
+    background-color: #52c41a;
+    color: #fff;
+    box-shadow: 0 2px 4px rgba(82, 196, 26, 0.3);
+  }
+}
+
+.orSeparator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 20px; /* 添加左右margin与其他元素保持一致 */
+  font-size: 12px;
+  font-weight: 500;
+  color: #8c8c8c;
+  position: relative;
+  
+  &:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background-color: #e8e8e8;
+    z-index: 1;
+  }
+  
+  &:after {
+    content: '或者 (OR)';
+    background-color: #fff;
+    padding: 0 8px;
+    z-index: 2;
+    position: relative;
+  }
+}
+
+/* 新增规则组容器样式 */
+.ruleGroupContainer {
+  margin: 0 20px 16px 20px; /* 与fieldHeader保持一致的左右边距，添加底部边距 */
+  width: calc(100% - 40px); /* 减去左右margin的宽度 */
+  box-sizing: border-box;
+}
+
+/* 确保规则组内部元素填满容器宽度 */
+.ruleGroupContainer .ruleGroup {
+  width: 100%;
+} 

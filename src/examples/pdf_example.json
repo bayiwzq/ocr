@@ -1,0 +1,956 @@
+{
+    "pages": [
+        {
+            "page_number": 0,
+            "duration": 1649,
+            "ppi": 247,
+            "result": {
+                "object_list": [
+                    {
+                        "stamp_list": [
+                            [
+                                {
+                                    "value": "财政票据监制章    北京市    财政部监制    ",
+                                    "position": [
+                                        879,
+                                        421,
+                                        1154,
+                                        418,
+                                        1157,
+                                        603,
+                                        882,
+                                        605
+                                    ],
+                                    "key": "stamp_info",
+                                    "description": "印章内容"
+                                },
+                                {
+                                    "value": "其他",
+                                    "position": [
+                                        879,
+                                        421,
+                                        1154,
+                                        418,
+                                        1157,
+                                        603,
+                                        882,
+                                        605
+                                    ],
+                                    "key": "stamp_type",
+                                    "description": "印章类型"
+                                },
+                                {
+                                    "value": "",
+                                    "position": [
+                                        879,
+                                        421,
+                                        1154,
+                                        418,
+                                        1157,
+                                        603,
+                                        882,
+                                        605
+                                    ],
+                                    "key": "stamp_invoice_seller_id",
+                                    "description": "印章销售方纳税人识别号"
+                                }
+                            ],
+                            [
+                                {
+                                    "value": "首都医科大学附属北京世纪坛医院    医疗收费专用章    ",
+                                    "position": [
+                                        426,
+                                        1327,
+                                        691,
+                                        1334,
+                                        688,
+                                        1511,
+                                        425,
+                                        1506
+                                    ],
+                                    "key": "stamp_info",
+                                    "description": "印章内容"
+                                },
+                                {
+                                    "value": "其他",
+                                    "position": [
+                                        426,
+                                        1327,
+                                        691,
+                                        1334,
+                                        688,
+                                        1511,
+                                        425,
+                                        1506
+                                    ],
+                                    "key": "stamp_type",
+                                    "description": "印章类型"
+                                },
+                                {
+                                    "value": "",
+                                    "position": [
+                                        426,
+                                        1327,
+                                        691,
+                                        1334,
+                                        688,
+                                        1511,
+                                        425,
+                                        1506
+                                    ],
+                                    "key": "stamp_invoice_seller_id",
+                                    "description": "印章销售方纳税人识别号"
+                                }
+                            ]
+                        ],
+                        "image_angle": 0,
+                        "type_description": "电子医疗发票",
+                        "rotated_image_width": 1725,
+                        "qr_code_list": [
+                            [
+                                {
+                                    "value": "https://www.textin.com/",
+                                    "position": [
+                                        1598,
+                                        495,
+                                        1791,
+                                        493,
+                                        1793,
+                                        685,
+                                        1600,
+                                        687
+                                    ],
+                                    "key": "qr_code_info",
+                                    "description": "二维码内容"
+                                }
+                            ]
+                        ],
+                        "rotated_image_height": 1181,
+                        "item_list": [
+                            {
+                                "value": "北京市医疗门诊收费票据(电子)",
+                                "position": [
+                                    663,
+                                    454,
+                                    1355,
+                                    454,
+                                    1354,
+                                    508,
+                                    663,
+                                    507
+                                ],
+                                "key": "title",
+                                "description": "标题"
+                            },
+                            {
+                                "value": "00000000",
+                                "position": [
+                                    375,
+                                    583,
+                                    476,
+                                    582,
+                                    476,
+                                    603,
+                                    376,
+                                    604
+                                ],
+                                "key": "invoice_code",
+                                "description": "票据代码"
+                            },
+                            {
+                                "value": "0000000000",
+                                "position": [
+                                    1376,
+                                    582,
+                                    1502,
+                                    583,
+                                    1502,
+                                    605,
+                                    1375,
+                                    604
+                                ],
+                                "key": "invoice_number",
+                                "description": "票据号码"
+                            },
+                            {
+                                "value": "370404********0000",
+                                "position": [
+                                    546,
+                                    617,
+                                    769,
+                                    617,
+                                    768,
+                                    639,
+                                    545,
+                                    639
+                                ],
+                                "key": "payer_uniform_social_credit_code",
+                                "description": "交款人统一社会信用代码"
+                            },
+                            {
+                                "value": "合小合",
+                                "position": [
+                                    357,
+                                    650,
+                                    431,
+                                    649,
+                                    431,
+                                    679,
+                                    357,
+                                    680
+                                ],
+                                "key": "payer",
+                                "description": "交款人"
+                            },
+                            {
+                                "value": "abcdef",
+                                "position": [
+                                    1377,
+                                    617,
+                                    1454,
+                                    617,
+                                    1453,
+                                    639,
+                                    1377,
+                                    639
+                                ],
+                                "key": "correct_code",
+                                "description": "校验码"
+                            },
+                            {
+                                "value": "2024-01-02",
+                                "position": [
+                                    1378,
+                                    651,
+                                    1500,
+                                    650,
+                                    1500,
+                                    672,
+                                    1378,
+                                    673
+                                ],
+                                "key": "date",
+                                "description": "开票日期"
+                            },
+                            {
+                                "value": "贰佰肆拾玖元叁角捌分",
+                                "position": [
+                                    463,
+                                    1098,
+                                    708,
+                                    1100,
+                                    707,
+                                    1127,
+                                    462,
+                                    1125
+                                ],
+                                "key": "amount_char",
+                                "description": "合计大写"
+                            },
+                            {
+                                "value": "249.38",
+                                "position": [
+                                    1189,
+                                    1100,
+                                    1266,
+                                    1100,
+                                    1266,
+                                    1122,
+                                    1189,
+                                    1122
+                                ],
+                                "key": "amount_digital",
+                                "description": "合计小写"
+                            },
+                            {
+                                "value": "首都医科大学附属北京世纪坛医院",
+                                "position": [
+                                    459,
+                                    1422,
+                                    823,
+                                    1420,
+                                    823,
+                                    1455,
+                                    459,
+                                    1457
+                                ],
+                                "key": "cashier_company",
+                                "description": "收款单位"
+                            },
+                            {
+                                "value": "000000",
+                                "position": [
+                                    1208,
+                                    1428,
+                                    1283,
+                                    1427,
+                                    1283,
+                                    1447,
+                                    1208,
+                                    1448
+                                ],
+                                "key": "reviewer",
+                                "description": "复核人"
+                            },
+                            {
+                                "value": "000000",
+                                "position": [
+                                    1524,
+                                    1428,
+                                    1601,
+                                    1427,
+                                    1601,
+                                    1448,
+                                    1524,
+                                    1449
+                                ],
+                                "key": "cashier",
+                                "description": "收款人"
+                            },
+                            {
+                                "value": "sjtmz00000000000000000000",
+                                "position": [
+                                    451,
+                                    1144,
+                                    753,
+                                    1142,
+                                    753,
+                                    1165,
+                                    451,
+                                    1167
+                                ],
+                                "key": "workflow_number",
+                                "description": "业务流水号"
+                            },
+                            {
+                                "value": "0000000000",
+                                "position": [
+                                    1147,
+                                    1146,
+                                    1269,
+                                    1145,
+                                    1269,
+                                    1165,
+                                    1147,
+                                    1166
+                                ],
+                                "key": "patient_number",
+                                "description": "门诊号"
+                            },
+                            {
+                                "value": "20240102",
+                                "position": [
+                                    1543,
+                                    1143,
+                                    1641,
+                                    1144,
+                                    1640,
+                                    1166,
+                                    1542,
+                                    1166
+                                ],
+                                "key": "visit_date",
+                                "description": "就诊时间/就诊日期"
+                            },
+                            {
+                                "value": "综合医院",
+                                "position": [
+                                    476,
+                                    1182,
+                                    568,
+                                    1182,
+                                    568,
+                                    1206,
+                                    476,
+                                    1206
+                                ],
+                                "key": "medical_institution_type",
+                                "description": "医疗机构类型"
+                            },
+                            {
+                                "value": "医疗保险(在职)",
+                                "position": [
+                                    763,
+                                    1182,
+                                    936,
+                                    1181,
+                                    936,
+                                    1206,
+                                    763,
+                                    1207
+                                ],
+                                "key": "medical_insurance_type",
+                                "description": "医保类型"
+                            },
+                            {
+                                "value": "00000000000S",
+                                "position": [
+                                    1175,
+                                    1185,
+                                    1324,
+                                    1184,
+                                    1324,
+                                    1204,
+                                    1175,
+                                    1205
+                                ],
+                                "key": "medical_insurance_number",
+                                "description": "医保编号"
+                            },
+                            {
+                                "value": "女",
+                                "position": [
+                                    1500,
+                                    1181,
+                                    1523,
+                                    1182,
+                                    1521,
+                                    1207,
+                                    1499,
+                                    1207
+                                ],
+                                "key": "sex",
+                                "description": "性别"
+                            },
+                            {
+                                "value": "0.00",
+                                "position": [
+                                    522,
+                                    1217,
+                                    573,
+                                    1219,
+                                    573,
+                                    1242,
+                                    522,
+                                    1240
+                                ],
+                                "key": "medical_pooling_payment",
+                                "description": "医保统筹基金支付"
+                            },
+                            {
+                                "value": "0.00",
+                                "position": [
+                                    765,
+                                    1218,
+                                    819,
+                                    1218,
+                                    819,
+                                    1239,
+                                    765,
+                                    1239
+                                ],
+                                "key": "other_payment",
+                                "description": "其他支付"
+                            },
+                            {
+                                "value": "0.00",
+                                "position": [
+                                    1222,
+                                    1219,
+                                    1274,
+                                    1219,
+                                    1274,
+                                    1239,
+                                    1222,
+                                    1239
+                                ],
+                                "key": "personal_account_payment",
+                                "description": "个人账户支付"
+                            },
+                            {
+                                "value": "249.38",
+                                "position": [
+                                    1594,
+                                    1217,
+                                    1665,
+                                    1217,
+                                    1665,
+                                    1239,
+                                    1594,
+                                    1239
+                                ],
+                                "key": "cash_payment",
+                                "description": "个人现金支付"
+                            },
+                            {
+                                "value": "0.00",
+                                "position": [
+                                    429,
+                                    1257,
+                                    480,
+                                    1258,
+                                    479,
+                                    1279,
+                                    429,
+                                    1279
+                                ],
+                                "key": "individual_payment",
+                                "description": "个人自付"
+                            },
+                            {
+                                "value": "",
+                                "position": [
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                                "key": "personal_payment",
+                                "description": "个人自负"
+                            },
+                            {
+                                "value": "249.38",
+                                "position": [
+                                    766,
+                                    1257,
+                                    842,
+                                    1257,
+                                    842,
+                                    1278,
+                                    766,
+                                    1278
+                                ],
+                                "key": "self_payment",
+                                "description": "个人自费"
+                            },
+                            {
+                                "value": "",
+                                "position": [
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                                "key": "medical_record_number",
+                                "description": "病历号"
+                            },
+                            {
+                                "value": "",
+                                "position": [
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                                "key": "hospitalized_number",
+                                "description": "住院号"
+                            },
+                            {
+                                "value": "",
+                                "position": [
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                                "key": "hospitalization_department",
+                                "description": "住院科别"
+                            },
+                            {
+                                "value": "",
+                                "position": [
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                                "key": "hospitalization_date",
+                                "description": "住院时间"
+                            },
+                            {
+                                "value": "",
+                                "position": [
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                                "key": "advance_payment",
+                                "description": "预缴金额"
+                            },
+                            {
+                                "value": "",
+                                "position": [
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                                "key": "supplementary_payment",
+                                "description": "补缴金额"
+                            },
+                            {
+                                "value": "",
+                                "position": [
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                                "key": "refund_amount",
+                                "description": "退费金额"
+                            }
+                        ],
+                        "kind": "medical_treatment",
+                        "product_list": [
+                            [
+                                {
+                                    "value": "249.38",
+                                    "position": [
+                                        830,
+                                        743,
+                                        908,
+                                        743,
+                                        907,
+                                        765,
+                                        829,
+                                        764
+                                    ],
+                                    "key": "amount_table",
+                                    "description": "表格金额"
+                                },
+                                {
+                                    "value": "1",
+                                    "position": [
+                                        638,
+                                        742,
+                                        653,
+                                        742,
+                                        653,
+                                        779,
+                                        639,
+                                        779
+                                    ],
+                                    "key": "number_table",
+                                    "description": "表格数量"
+                                },
+                                {
+                                    "value": "",
+                                    "position": [
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0
+                                    ],
+                                    "key": "project_code_table",
+                                    "description": "表格项目编码"
+                                },
+                                {
+                                    "value": "西药费",
+                                    "position": [
+                                        275,
+                                        741,
+                                        347,
+                                        742,
+                                        346,
+                                        768,
+                                        274,
+                                        767
+                                    ],
+                                    "key": "project_name_table",
+                                    "description": "表格项目名称"
+                                },
+                                {
+                                    "value": "项",
+                                    "position": [
+                                        712,
+                                        741,
+                                        745,
+                                        740,
+                                        745,
+                                        771,
+                                        712,
+                                        772
+                                    ],
+                                    "key": "unit_table",
+                                    "description": "表格单位"
+                                }
+                            ],
+                            [
+                                {
+                                    "value": "196.00",
+                                    "position": [
+                                        832,
+                                        781,
+                                        906,
+                                        780,
+                                        907,
+                                        802,
+                                        832,
+                                        803
+                                    ],
+                                    "key": "amount_table",
+                                    "description": "表格金额"
+                                },
+                                {
+                                    "value": "2.0000",
+                                    "position": [
+                                        608,
+                                        782,
+                                        685,
+                                        782,
+                                        685,
+                                        802,
+                                        608,
+                                        802
+                                    ],
+                                    "key": "number_table",
+                                    "description": "表格数量"
+                                },
+                                {
+                                    "value": "",
+                                    "position": [
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0
+                                    ],
+                                    "key": "project_code_table",
+                                    "description": "表格项目编码"
+                                },
+                                {
+                                    "value": "西他沙星片",
+                                    "position": [
+                                        275,
+                                        779,
+                                        394,
+                                        778,
+                                        394,
+                                        803,
+                                        275,
+                                        804
+                                    ],
+                                    "key": "project_name_table",
+                                    "description": "表格项目名称"
+                                },
+                                {
+                                    "value": "盒",
+                                    "position": [
+                                        713,
+                                        778,
+                                        745,
+                                        777,
+                                        745,
+                                        808,
+                                        713,
+                                        809
+                                    ],
+                                    "key": "unit_table",
+                                    "description": "表格单位"
+                                }
+                            ],
+                            [
+                                {
+                                    "value": "5.39",
+                                    "position": [
+                                        1602,
+                                        780,
+                                        1652,
+                                        781,
+                                        1651,
+                                        804,
+                                        1601,
+                                        802
+                                    ],
+                                    "key": "amount_table",
+                                    "description": "表格金额"
+                                },
+                                {
+                                    "value": "1.0000",
+                                    "position": [
+                                        1360,
+                                        782,
+                                        1435,
+                                        782,
+                                        1435,
+                                        802,
+                                        1360,
+                                        802
+                                    ],
+                                    "key": "number_table",
+                                    "description": "表格数量"
+                                },
+                                {
+                                    "value": "",
+                                    "position": [
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0
+                                    ],
+                                    "key": "project_code_table",
+                                    "description": "表格项目编码"
+                                },
+                                {
+                                    "value": "布洛芬缓释胶囊",
+                                    "position": [
+                                        1027,
+                                        778,
+                                        1194,
+                                        778,
+                                        1193,
+                                        805,
+                                        1026,
+                                        804
+                                    ],
+                                    "key": "project_name_table",
+                                    "description": "表格项目名称"
+                                },
+                                {
+                                    "value": "盒",
+                                    "position": [
+                                        1458,
+                                        777,
+                                        1491,
+                                        777,
+                                        1491,
+                                        808,
+                                        1458,
+                                        808
+                                    ],
+                                    "key": "unit_table",
+                                    "description": "表格单位"
+                                }
+                            ],
+                            [
+                                {
+                                    "value": "47.99",
+                                    "position": [
+                                        844,
+                                        821,
+                                        906,
+                                        820,
+                                        906,
+                                        841,
+                                        844,
+                                        842
+                                    ],
+                                    "key": "amount_table",
+                                    "description": "表格金额"
+                                },
+                                {
+                                    "value": "1.0000",
+                                    "position": [
+                                        611,
+                                        820,
+                                        684,
+                                        820,
+                                        684,
+                                        840,
+                                        611,
+                                        840
+                                    ],
+                                    "key": "number_table",
+                                    "description": "表格数量"
+                                },
+                                {
+                                    "value": "",
+                                    "position": [
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0,
+                                        0
+                                    ],
+                                    "key": "project_code_table",
+                                    "description": "表格项目编码"
+                                },
+                                {
+                                    "value": "利可君片",
+                                    "position": [
+                                        276,
+                                        819,
+                                        371,
+                                        818,
+                                        371,
+                                        842,
+                                        277,
+                                        843
+                                    ],
+                                    "key": "project_name_table",
+                                    "description": "表格项目名称"
+                                },
+                                {
+                                    "value": "盒",
+                                    "position": [
+                                        712,
+                                        817,
+                                        745,
+                                        816,
+                                        746,
+                                        847,
+                                        713,
+                                        848
+                                    ],
+                                    "key": "unit_table",
+                                    "description": "表格单位"
+                                }
+                            ]
+                        ],
+                        "position": [
+                            164,
+                            395,
+                            1874,
+                            383,
+                            1882,
+                            1544,
+                            175,
+                            1556
+                        ],
+                        "kind_description": "医疗",
+                        "type": "electronic_medical_invoice"
+                    }
+                ],
+                "height": 2885,
+                "width": 2041
+            }
+        }
+    ]
+}

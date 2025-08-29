@@ -1,0 +1,64 @@
+.rightPanel {
+  width: 380px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  border-left: 1px solid #e8e8e8;
+}
+
+.tabHeader {
+  display: flex;
+  border-bottom: 1px solid #e8e8e8;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  min-height: 60px; /* 确保与工具栏高度一致(16px padding + 28px content + 16px padding) */
+}
+
+.tabButton {
+  flex: 1;
+  padding: 16px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #8c8c8c;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  outline: none; /* 移除点击时的蓝色选中框 */
+  
+  &:hover {
+    color: #1890ff;
+    background-color: rgba(24, 144, 255, 0.04);
+  }
+  
+  &:focus {
+    outline: none; /* 确保focus状态也不显示outline */
+  }
+  
+  &:active {
+    outline: none; /* 确保active状态也不显示outline */
+  }
+  
+  &.active {
+    color: #1890ff;
+    font-weight: 600;
+    
+    &:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: #1890ff;
+    }
+  }
+}
+
+.tabContent {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+} 

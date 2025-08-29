@@ -1,0 +1,216 @@
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e8e8e8;
+  background: #fafafa;
+}
+
+.toolGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.toolButton {
+  min-width: 48px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background: #fff;
+  color: #262626;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  
+  &:hover {
+    border-color: #1890ff;
+    background: #f0f8ff;
+    color: #1890ff;
+  }
+  
+  &:active {
+    background: #e6f7ff;
+  }
+}
+
+.backButton {
+  min-width: 60px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background: #fff;
+  color: #262626;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  margin-right: 8px;
+  
+  &:hover {
+    border-color: #1890ff;
+    background: #f0f8ff;
+    color: #1890ff;
+  }
+  
+  &:active {
+    background: #e6f7ff;
+  }
+}
+
+.imageInfo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.fileName {
+  color: #262626;
+  font-weight: 500;
+}
+
+.scaleInfo {
+  color: #8c8c8c;
+  font-size: 12px;
+}
+
+.imageContainer {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #f8f9fa;
+  user-select: none;
+}
+
+.imageWrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center;
+  transition: transform 0.1s ease-out;
+}
+
+.image {
+  display: block;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.annotationBox {
+  position: absolute;
+  border: 2px solid #ff4d4f;
+  background: rgba(255, 77, 79, 0.1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  pointer-events: auto; /* 确保可以点击 */
+  
+  &:hover {
+    border-color: #ff7875;
+    background: rgba(255, 77, 79, 0.2);
+    box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.3);
+  }
+}
+
+.annotationLabel {
+  position: absolute;
+  top: -24px;
+  left: 0;
+  background: #ff4d4f;
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+  font-weight: 500;
+  min-width: max-content;
+  z-index: 1000; /* 确保标签在最上层 */
+  
+  // 如果标注框在顶部边缘，标签显示在下方
+  .annotationBox:first-child & {
+    top: 100%;
+    margin-top: 2px;
+  }
+}
+
+.emptyState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.emptyIcon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  opacity: 0.3;
+}
+
+.emptyText {
+  font-size: 16px;
+  color: #262626;
+  margin-bottom: 8px;
+}
+
+.emptyHint {
+  font-size: 14px;
+  color: #8c8c8c;
+}
+
+// 多边形标注框样式
+.polygonAnnotation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+  overflow: visible;
+}
+
+.polygonSvg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1001;
+  overflow: visible;
+}
+
+.polygonLabel {
+  position: absolute;
+  background: rgba(0, 123, 255, 0.9);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1002;
+  font-weight: 500;
+}

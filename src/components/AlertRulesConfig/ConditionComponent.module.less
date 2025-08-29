@@ -1,0 +1,178 @@
+.conditionComponent {
+  margin-bottom: 8px;
+  width: 100%; /* 确保条件组件占满宽度 */
+}
+
+.conditionRow {
+  display: flex;
+  gap: 0; /* 去掉元素间的间距 */
+  align-items: center;
+  width: 100%; /* 确保条件行占满宽度 */
+  flex-wrap: nowrap; /* 防止元素换行 */
+  overflow: visible; /* 确保按钮可见 */
+  min-height: 32px; /* 确保有足够的高度 */
+}
+
+.operatorSelect {
+  width: 80px;
+  padding: 6px 8px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background-color: #fff;
+  font-size: 12px;
+  color: #262626;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-right: 8px; /* 与输入框保持间距 */
+  
+  &:focus {
+    border-color: #1890ff;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+  }
+  
+  &:hover {
+    border-color: #40a9ff;
+  }
+}
+
+.valueInput {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background-color: #fff;
+  font-size: 12px;
+  color: #262626;
+  transition: all 0.2s ease;
+  
+  &:focus {
+    border-color: #1890ff;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+  }
+  
+  &:hover:not(:disabled) {
+    border-color: #40a9ff;
+  }
+  
+  &.disabled {
+    background-color: #f5f5f5;
+    color: #bfbfbf;
+    cursor: not-allowed;
+  }
+  
+  &.error {
+    border-color: #ff4d4f;
+    box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
+  }
+}
+
+.deleteButton {
+  width: auto;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  color: #ff7875;
+  font-size: 12px;
+  font-weight: normal;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0; /* 防止按钮被压缩 */
+  white-space: nowrap; /* 防止文字换行 */
+  padding: 4px 6px;
+  margin-left: 0; /* 紧贴输入框 */
+  
+  &:hover {
+    background-color: rgba(255, 120, 117, 0.1);
+    color: #ff4d4f;
+    transform: none;
+    box-shadow: none;
+  }
+  
+  &:active {
+    background-color: rgba(255, 120, 117, 0.2);
+    transform: none;
+  }
+}
+
+.errorMessage {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #ff4d4f;
+  padding-left: 4px;
+}
+
+.addConditionRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.addButton {
+  padding: 6px 12px;
+  border: 1px solid #52c41a;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #52c41a;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap; /* 防止文字换行 */
+  flex-shrink: 0; /* 防止按钮被压缩 */
+  
+  &:hover:not(.disabled) {
+    background-color: #52c41a;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(82, 196, 26, 0.3);
+  }
+  
+  &.disabled {
+    border-color: #d9d9d9;
+    color: #bfbfbf;
+    cursor: not-allowed;
+    
+    &:hover {
+      transform: none;
+      box-shadow: none;
+      background-color: #fff;
+    }
+  }
+}
+
+.addConditionButton {
+  padding: 6px 12px;
+  border: 1px solid #52c41a;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #52c41a;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover:not(.disabled) {
+    background-color: #52c41a;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(82, 196, 26, 0.3);
+  }
+  
+  &.disabled {
+    border-color: #d9d9d9;
+    color: #bfbfbf;
+    cursor: not-allowed;
+    
+    &:hover {
+      transform: none;
+      box-shadow: none;
+      background-color: #fff;
+    }
+  }
+} 

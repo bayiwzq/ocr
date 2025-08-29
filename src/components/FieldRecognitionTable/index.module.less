@@ -1,0 +1,871 @@
+/* 全局样式重置，防止出现蓝色选中框 */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* 允许文本内容选择 */
+.stampValue,
+.stampLabel,
+.valueInput,
+.nameCell {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* 印章表格样式 */
+.stampContainer {
+  padding: 16px;
+  background: #fff;
+}
+
+.stampTableHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.stampHeaderTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #262626;
+}
+
+.stampConfirmButton {
+  padding: 6px 16px;
+  border: 1px solid #fa8c16;
+  border-radius: 4px;
+  background: #fa8c16;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover:not(:disabled) {
+    background: #ffa940;
+    border-color: #ffa940;
+  }
+  
+  &:active:not(:disabled) {
+    background: #d46b08;
+    border-color: #d46b08;
+  }
+  
+  &:disabled {
+    background: #f5f5f5;
+    border-color: #d9d9d9;
+    color: #bfbfbf;
+    cursor: not-allowed;
+  }
+}
+
+.stampConfirmCircle {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  border: 2px solid #d9d9d9;
+  border-radius: 50% !important;
+  background: #fff;
+  color: #d9d9d9;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 0;
+  line-height: 1;
+  
+  &:hover:not(.stampConfirmCircleConfirmed) {
+    border-color: #fa8c16;
+    color: #fa8c16;
+  }
+  
+  &.stampConfirmCircleConfirmed {
+    border-color: #52c41a;
+    background: #52c41a;
+    color: #fff;
+  }
+}
+
+.tableContainer {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+  overflow: hidden;
+  min-height: 0; /* 确保flex子元素可以正确滚动 */
+}
+
+.tableHeader {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e8e8e8;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #262626;
+}
+
+.completeButton {
+  padding: 6px 16px;
+  border: 1px solid #1890ff;
+  border-radius: 4px;
+  background: #1890ff;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover:not(.disabled) {
+    background: #40a9ff;
+    border-color: #40a9ff;
+  }
+  
+  &:active:not(.disabled) {
+    background: #096dd9;
+    border-color: #096dd9;
+  }
+  
+  &.disabled {
+    background: #f5f5f5;
+    border-color: #d9d9d9;
+    color: #bfbfbf;
+    cursor: not-allowed;
+  }
+}
+
+.statsContainer {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.statItem {
+  font-size: 12px;
+  color: #262626; // 已识别 - 黑色
+  
+  &.confirmed {
+    color: #52c41a; // 已核对 - 绿色
+  }
+  
+  &.warning {
+    color: #ff4d4f; // 预警 - 红色
+  }
+}
+
+.statNumber {
+  font-weight: 600;
+}
+
+.statTotal {
+  font-weight: 600;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tab {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #595959;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  /* 移除默认的focus样式 */
+  outline: none;
+  /* 移除默认的选中样式 */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+
+  &:hover {
+    color: #1890ff;
+    border-color: #1890ff;
+  }
+  
+  /* 移除focus状态的蓝色边框 */
+  &:focus {
+    outline: none;
+    border-color: #d9d9d9;
+  }
+  
+  /* 移除active状态的默认样式 */
+  &:active {
+    outline: none;
+  }
+}
+
+.activeTab {
+  color: #1890ff;
+  border-color: #1890ff;
+  background: #e6f7ff;
+  /* 确保active状态也不会有蓝色选中框 */
+  outline: none;
+  box-shadow: none;
+  
+  /* 移除可能的默认选中样式 */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Collapsible section */
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #262626;
+  cursor: pointer;
+}
+
+.caret {
+  display: inline-block;
+  transform: rotate(0deg);
+  transition: transform 0.15s ease;
+}
+
+.caretOpen {
+  transform: rotate(90deg);
+}
+
+.sectionActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.searchContainer {
+  display: flex;
+  align-items: center;
+}
+
+.searchInput {
+  padding: 4px 8px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #262626;
+  background: #fff;
+  width: 120px;
+  transition: all 0.2s ease;
+  
+  &:focus {
+    outline: none;
+    border-color: #1890ff;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+  }
+  
+  &::placeholder {
+    color: #bfbfbf;
+  }
+}
+
+.checkboxLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #595959;
+}
+
+.checkbox {
+  width: 14px;
+  height: 14px;
+}
+
+.table {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tableHead {
+  border-bottom: 1px solid #e8e8e8;
+  background: #f8f9fa;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+}
+
+.headerCell {
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #595959;
+  background: #f8f9fa;
+  
+  &:first-child {
+    flex: 0 0 120px;
+    border-right: 1px solid #e8e8e8;
+  }
+  
+  &:last-child {
+    flex: 1;
+  }
+}
+
+.tableBody {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.bodyRow {
+  display: flex;
+  align-items: stretch; /* 让两列等高，避免第一列背景留空隙 */
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s ease;
+  
+  &:hover {
+    background: #fafafa;
+  }
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.nameCell {
+  flex: 0 0 120px;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #262626;
+  cursor: pointer;
+  border-right: 1px solid #e8e8e8;
+  transition: all 0.2s ease;
+  background: #f5f5f5;
+  display: flex; /* 垂直居中内容 */
+  align-items: center;
+  position: relative;
+}
+
+/* 可展开的错误信息容器（显示在第一列内，字段名下方）*/
+.nameCellContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nameTextRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nameText {
+  color: inherit;
+}
+
+.warningToggle {
+  margin-top: 4px;
+  color: #faad14;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline; /* 字段名下方单独一行显示 */
+  width: fit-content;
+}
+
+.bodyRow:hover .warningToggle {
+  text-decoration: underline;
+}
+
+.nameWarnings {
+  margin-top: 4px;
+  padding: 6px 8px;
+  background: #fffbe6;
+  border: 1px solid #ffe58f;
+  border-radius: 4px;
+  color: #d48806;
+  font-size: 12px;
+}
+
+.nameWarningItem + .nameWarningItem {
+  margin-top: 4px;
+}
+
+.valueCell {
+  flex: 1;
+  padding: 8px 16px;
+  min-width: 0; /* 防止flex子元素撑开父容器宽度 */
+  display: flex;           /* 与第一列等高 */
+  align-items: stretch;    /* 拉伸子元素高度 */
+}
+
+.valueDisplay {
+  min-height: 32px;
+  display: flex;
+  align-items: center;     /* 文本垂直居中 */
+  flex: 1;                 /* 占满可用高度与宽度 */
+  cursor: text;
+  gap: 8px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.moreWrapper {
+  position: relative;
+}
+
+.moreButton {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  border: 2px solid #d9d9d9;
+  border-radius: 50% !important;
+  background: #fff;
+  color: #8c8c8c;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  display: none; /* 默认隐藏，悬浮时显示 */
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 0;
+  line-height: 1;
+  
+  &:hover {
+    border-color: #fa8c16;
+    color: #fa8c16;
+  }
+}
+
+.valueDisplay:hover .moreButton {
+  display: inline-flex;
+}
+
+.moreMenu {
+  position: absolute;
+  top: 28px;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  border-radius: 6px;
+  min-width: 120px;
+  z-index: 10;
+}
+
+.moreMenuItem {
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #262626;
+  cursor: pointer;
+}
+
+.moreMenuItem:hover {
+  background: #f5f5f5;
+}
+
+.valueText {
+  width: 100%;
+  white-space: normal;      /* 允许换行 */
+  word-break: break-word;   /* 长单词/长串可断行 */
+  overflow: visible;        /* 展示全部内容，通过高度扩展 */
+  text-overflow: clip;      /* 不使用省略号 */
+  line-height: 1.5;
+  color: #262626;
+  font-size: 14px;          /* 与第一列保持一致 */
+}
+
+.confirmedValue {
+  color: #52c41a !important;
+}
+
+.warningValue {
+  color: #faad14 !important;
+}
+
+.confirmCircle {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  border: 2px solid #d9d9d9;
+  border-radius: 50% !important;
+  background: #fff;
+  color: #d9d9d9;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 0;
+  line-height: 1;
+  
+  &:hover:not(.confirmCircleConfirmed) {
+    border-color: #fa8c16;
+    color: #fa8c16;
+  }
+}
+
+.confirmCircleConfirmed {
+  border-color: #52c41a;
+  background: #52c41a;
+  color: #fff;
+}
+
+.inputWrapper {
+  display: flex;
+  flex: 1;                 /* 占满高度，保证与左侧等高 */
+  align-items: center;
+  gap: 8px;
+}
+
+.valueInput {
+  flex: 1;
+  padding: 6px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  font-size: 14px; /* 与第一列保持一致 */
+  color: #262626;
+  background: #fff;
+  transition: all 0.2s ease;
+  min-height: 32px;
+  resize: vertical;
+  
+  &:focus {
+    outline: none;
+    border-color: #1890ff;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+  }
+  
+  &::placeholder {
+    color: #bfbfbf;
+  }
+}
+
+.confirmedInput {
+  color: #52c41a !important;
+  border-color: #52c41a;
+  
+  &:focus {
+    border-color: #52c41a;
+    box-shadow: 0 0 0 2px rgba(82, 196, 26, 0.2);
+  }
+}
+
+.warningInput {
+  border-color: #faad14 !important;
+  background: #fffbe6 !important;
+  
+  &:focus {
+    border-color: #faad14;
+    box-shadow: 0 0 0 2px rgba(250, 173, 20, 0.2);
+  }
+}
+
+.warningMessage {
+  margin-top: 4px;
+  padding: 4px 8px;
+  background: #fff7e6;
+  border: 1px solid #ffd591;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.warningItem {
+  color: #d48806;
+  line-height: 1.4;
+  margin-bottom: 2px;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.confirmIcon {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background: #fff;
+  color: #8c8c8c;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    border-color: #1890ff;
+    color: #1890ff;
+    background: #f0f8ff;
+  }
+}
+
+.confirmedIcon {
+  background: #52c41a !important;
+  border-color: #52c41a !important;
+  color: #fff !important;
+  
+  &:hover {
+    background: #73d13d !important;
+    border-color: #73d13d !important;
+  }
+}
+
+.trimButton {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background: #fff;
+  color: #8c8c8c;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  margin-left: 4px; /* 与确认按钮保持间距 */
+  
+  &:hover {
+    border-color: #fa8c16;
+    color: #fa8c16;
+    background: #fff7e6;
+  }
+  
+  &:active {
+    background: #fff2e8;
+    border-color: #d46b08;
+    color: #d46b08;
+  }
+}
+
+.emptyState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.emptyIcon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.3;
+}
+
+.emptyText {
+  font-size: 14px;
+  color: #8c8c8c;
+}
+
+/* 印章表格样式 */
+.stampContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 0; /* 确保flex子元素可以正确滚动 */
+  /* 自定义滚动条样式 */
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+    
+    &:hover {
+      background: #a1a1a1;
+    }
+  }
+}
+
+.stampTableWrapper {
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0; /* 防止表格被压缩 */
+  /* 确保表格内容完整显示 */
+  min-width: 0;
+}
+
+.stampTableTitle {
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e8e8e8;
+  font-size: 14px;
+  font-weight: 600;
+  color: #262626;
+  flex-shrink: 0; /* 防止标题被压缩 */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* 确保标题文字完整显示 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stampTable {
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* 确保表格内容可以正确显示 */
+  /* 确保表格行完整显示 */
+  min-width: 0;
+  /* 移除行之间的默认间距 */
+  line-height: 1;
+}
+
+.stampRow {
+  display: flex;
+  align-items: stretch; /* 改为stretch，让子元素撑满行高 */
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s ease;
+  /* 确保行内容完整显示 */
+  min-width: 0;
+  /* 确保行之间紧密排列 */
+  margin: 0;
+  padding: 0;
+  
+  &:hover {
+    background: #fafafa;
+  }
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.stampLabel {
+  flex: 0 0 120px; /* 增加标签宽度，确保字段名完整显示 */
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #595959;
+  background: #fafafa;
+  border-right: 1px solid #e8e8e8;
+  white-space: nowrap; /* 防止标签文字换行 */
+  overflow: hidden; /* 隐藏超出部分 */
+  text-overflow: ellipsis; /* 显示省略号 */
+  /* 确保标签内容完整显示 */
+  min-width: 0;
+  /* 确保标签垂直居中，撑满行高 */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  /* 移除默认的margin和padding */
+  margin: 0;
+  line-height: 1;
+}
+
+.stampValue {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #262626;
+  word-break: break-word;
+  line-height: 1.4; /* 设置行高，提高可读性 */
+  /* 确保值内容完整显示 */
+  min-width: 0;
+  overflow-wrap: break-word; /* 确保长文本正确换行 */
+  /* 确保值内容撑满行高，多行文本时顶部对齐 */
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  /* 处理多行文本的显示 */
+  white-space: pre-wrap; /* 保持换行和空格 */
+  /* 移除默认的margin，确保多行文本紧密排列 */
+  margin: 0;
+  /* 调整多行文本的行间距 */
+  line-height: 1.4;
+  /* 确保多行文本之间没有额外空隙 */
+  word-spacing: normal;
+  letter-spacing: normal;
+}
+
+.stampEmptyState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  flex-shrink: 0; /* 防止空状态被压缩 */
+} 

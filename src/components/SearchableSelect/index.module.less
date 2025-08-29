@@ -1,0 +1,196 @@
+.container {
+  position: relative;
+  width: 100%;
+  
+  &.disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+
+.selector {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    border-color: #1890ff;
+  }
+  
+  .container.open & {
+    border-color: #1890ff;
+    box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.1);
+  }
+  
+  .container.disabled & {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+    
+    &:hover {
+      border-color: #d9d9d9;
+    }
+  }
+}
+
+.input {
+  flex: 1;
+  height: 100%;
+  padding: 0 12px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #262626;
+  cursor: pointer;
+  
+  &::placeholder {
+    color: #bfbfbf;
+  }
+  
+  &:not([readonly]) {
+    cursor: text;
+  }
+  
+  &:disabled {
+    cursor: not-allowed;
+    color: #bfbfbf;
+  }
+}
+
+.suffix {
+  display: flex;
+  align-items: center;
+  padding-right: 12px;
+  gap: 4px;
+}
+
+.clearButton {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 2px;
+  background-color: rgba(140, 140, 140, 0.1);
+  color: #8c8c8c;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  &:hover {
+    background-color: rgba(255, 77, 79, 0.1);
+    color: #ff4d4f;
+    transform: scale(1.1);
+  }
+}
+
+.arrow {
+  font-size: 10px;
+  color: #bfbfbf;
+  transition: transform 0.2s ease;
+  user-select: none;
+  
+  &.open {
+    transform: rotate(180deg);
+  }
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  margin-top: 4px;
+  background-color: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-height: 200px;
+  overflow: hidden;
+  animation: dropdownSlideIn 0.2s ease-out;
+}
+
+@keyframes dropdownSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.optionList {
+  max-height: 200px;
+  overflow-y: auto;
+  
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+    
+    &:hover {
+      background: #a8a8a8;
+    }
+  }
+}
+
+.option {
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  
+  &:hover,
+  &.highlighted {
+    background-color: #f0f5ff;
+    color: #1890ff;
+  }
+  
+  &.selected {
+    background-color: #e6f7ff;
+    color: #1890ff;
+    font-weight: 500;
+  }
+}
+
+.optionLabel {
+  flex: 1;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optionValue {
+  font-size: 12px;
+  color: #8c8c8c;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.noOptions {
+  padding: 16px 12px;
+  text-align: center;
+  color: #bfbfbf;
+  font-size: 13px;
+} 
