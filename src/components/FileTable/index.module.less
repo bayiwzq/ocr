@@ -200,19 +200,20 @@
 }
 
 .actionButton {
-  width: 30px;
-  height: 30px;
+  padding: 4px 8px;
   border: 1px solid #e8e8e8;
-  border-radius: 50%;
+  border-radius: 4px;
   background-color: #fff;
   color: #8c8c8c;
-  font-size: 14px;
+  font-size: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   outline: none;
+  white-space: nowrap;
+  min-width: 60px;
   
   &:hover {
     background-color: #f6ffed;
@@ -230,6 +231,18 @@
   &:focus {
     outline: none;
     box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    
+    &:hover {
+      background-color: #fff;
+      color: #8c8c8c;
+      transform: none;
+      box-shadow: none;
+    }
   }
 }
 

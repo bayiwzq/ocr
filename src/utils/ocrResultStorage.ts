@@ -174,7 +174,17 @@ export function validateFieldValue(fieldName: string, value: string, alertRule: 
 export function saveOcrResult(result: IOcrRecognitionResult): void {
   try {
     const existingResults = getOcrResults();
-    existingResults.push(result);
+    
+    // 检查是否已存在相同ID的结果，如果存在则覆盖
+    const existingIndex = existingResults.findIndex(existing => existing.id === result.id);
+    if (existingIndex >= 0) {
+      existingResults[existingIndex] = result;
+      console.log('覆盖现有OCR结果:', result.id);
+    } else {
+      existingResults.push(result);
+      console.log('添加新OCR结果:', result.id);
+    }
+    
     localStorage.setItem(OCR_RESULTS_STORAGE_KEY, JSON.stringify(existingResults));
   } catch (error) {
     console.error('Failed to save OCR result:', error);

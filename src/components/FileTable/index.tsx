@@ -10,6 +10,7 @@ interface IFileTableProps {
   onDeleteFile: (fileId: string) => void;
   onViewImportConfig?: (file: IFile) => void;
   onFileClick?: (file: IFile) => void;
+  onReuploadFile?: (file: IFile) => void; // 新增：重新上传回调
   pageSize?: number;
 }
 
@@ -19,6 +20,7 @@ export default function FileTable({
   onDeleteFile,
   onViewImportConfig,
   onFileClick,
+  onReuploadFile,
   pageSize = 10,
 }: IFileTableProps) {
   // 翻页状态
@@ -90,6 +92,15 @@ export default function FileTable({
     }
   };
 
+  // 处理重新上传文件
+  const handleReuploadFile = (file: IFile) => {
+    if (!file.importConfigId) {
+      alert('该文件没有关联的导入配置，无法重新上传');
+      return;
+    }
+    onReuploadFile?.(file);
+  };
+
   if (files.length === 0) {
     return (
       <div className={styles.emptyTable}>
@@ -124,13 +135,6 @@ export default function FileTable({
                     onClick={() => onFileClick?.(file)}
                     title={onFileClick ? `点击查看 ${file.fileName}` : file.fileName}
                   >
-                    <span className={styles.fileIcon}>
-                      {file.fileCategory === 'PDF' && '📄'}
-                      {file.fileCategory === '图片' && '🖼️'}
-                      {file.fileCategory === 'Word' && '📝'}
-                      {file.fileCategory === 'Excel' && '📊'}
-                      {file.fileCategory === '其他' && '📁'}
-                    </span>
                     <span className={styles.fileNameText}>
                       {file.fileName}
                     </span>
@@ -172,29 +176,23 @@ export default function FileTable({
                         onClick={() => onViewImportConfig?.(file)}
                         title="查看导入配置"
                       >
-                        📋
+                        查看配置
                       </button>
                     )}
                     <button
                       className={styles.actionButton}
-                      onClick={() => console.log('查看文件:', file.fileName)}
-                      title="查看文件"
+                      onClick={() => handleReuploadFile(file)}
+                      title="重新上传"
+                      disabled={!file.importConfigId}
                     >
-                      👁️
-                    </button>
-                    <button
-                      className={styles.actionButton}
-                      onClick={() => console.log('编辑文件:', file.fileName)}
-                      title="编辑文件"
-                    >
-                      ✏️
+                      重新上传
                     </button>
                     <button
                       className={classNames(styles.actionButton, styles.deleteButton)}
                       onClick={() => handleDeleteFile(file.id, file.fileName)}
                       title="删除文件"
                     >
-                      🗑️
+                      删除
                     </button>
                   </div>
                 </td>

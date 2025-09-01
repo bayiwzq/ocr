@@ -141,17 +141,21 @@
     color: #1890ff;
     font-weight: 600;
     background: #fff;
-    
-    &:after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background-color: #1890ff;
-      border-radius: 2px 2px 0 0;
-    }
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  
+  &:focus {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  
+  &:focus-visible {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
   }
 }
 

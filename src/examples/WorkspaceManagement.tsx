@@ -16,10 +16,14 @@ import {
   deleteFile,
   deleteWorkspaceFiles,
   addImportedFile,
-  saveWorkspaceFiles
+  saveWorkspaceFiles,
+  updateFileRecognitionStatusByImportConfig
 } from '../utils/fileStorage';
-import { saveImportConfig, deleteWorkspaceImports } from '../utils/importStorage';
+import { saveImportConfig, deleteWorkspaceImports, getImportConfigById } from '../utils/importStorage';
 import { getAllTemplates } from '../utils/templateStorage';
+import { recognizeImage } from '../services/ocrService';
+import { saveOcrResult, type IOcrRecognitionResult } from '../utils/ocrResultStorage';
+import { resetFieldConfirmationStatus } from '../utils/fieldRecognitionStorage';
 import notification from '../components/Notification';
 import WorkspaceList from '../components/WorkspaceList';
 import WorkspaceContent from '../components/WorkspaceContent';
@@ -267,6 +271,138 @@ export default function WorkspaceManagement() {
     }
   }, [selectedWorkspaceId]);
 
+  // 处理重新上传文件
+  const handleReuploadFile = useCallback(async (file: IFile) => {
+    if (!selectedWorkspaceId || !file.importConfigId) {
+      notification.error('重新上传失败', '文件没有关联的导入配置');
+      return;
+    }
+
+    try {
+      // 获取文件的导入配置
+      const importConfig = getImportConfigById(selectedWorkspaceId, file.importConfigId);
+      if (!importConfig || !importConfig.uploadedImage?.base64) {
+        notification.error('重新上传失败', '未找到文件的导入配置或图片数据');
+        return;
+      }
+
+      // 重置文件的核对状态为"待核对"
+      updateFileCheckStatus(selectedWorkspaceId, file.id, '待核对');
+      
+      // 重置字段的核对状态
+      resetFieldConfirmationStatus(file.id);
+      
+      // 更新文件状态为识别中
+      updateFileRecognitionStatusByImportConfig(selectedWorkspaceId, file.importConfigId, '识别中');
+      
+      // 重新加载文件列表以显示状态变化
+      const updatedFiles = getWorkspaceFiles(selectedWorkspaceId);
+      setCurrentFiles(updatedFiles);
+
+      notification.info('开始识别', '正在重新识别文件，请稍候...');
+
+      // 将base64转换为File对象
+      const dataURLtoFile = (dataurl: string, filename: string): File => {
+        const arr = dataurl.split(',');
+        const mime = arr[0].match(/:(.*?);/)?.[1] || 'image/jpeg';
+        const bstr = atob(arr[1]);
+        let n = bstr.length;
+        const u8arr = new Uint8Array(n);
+        while (n--) {
+          u8arr[n] = bstr.charCodeAt(n);
+        }
+        return new File([u8arr], filename, { type: mime });
+      };
+
+      const imageFile = dataURLtoFile(importConfig.uploadedImage.base64, importConfig.uploadedImage.name);
+
+      // 构建OCR识别参数
+      const recognizeParams = {
+        id: importConfig.id, // 使用配置ID
+        imgData: imageFile,
+        imgName: importConfig.uploadedImage.name,
+        template: importConfig.templateId || undefined,
+        queryParams: {
+          // 基础参数
+          dpi: importConfig.fileResolution,
+          page_start: importConfig.parseStartPage,
+          page_count: importConfig.parsePageCount,
+          
+          // 识别相关参数
+          parse_mode: importConfig.parseMode,
+          apply_document_tree: importConfig.recognizeTitle ? 1 : 0,
+          markdown_details: importConfig.getJsonResult ? 1 : 0,
+          table_flavor: importConfig.tableSyntax,
+          get_image: importConfig.pageImages,
+          image_output_type: importConfig.imageType,
+          paratext_mode: importConfig.nonTextMode,
+          formula_level: importConfig.formulaLevel,
+          apply_merge: importConfig.mergeParaAndTable ? 1 : 0,
+          apply_image_analysis: importConfig.applyImageAnalysis ? 1 : 0,
+          page_details: importConfig.getPageElements ? 1 : 0,
+          raw_ocr: importConfig.getTextLineDetails ? 1 : 0,
+          char_details: importConfig.getDirectory ? 1 : 0,
+          catalog_details: importConfig.getDirectory ? 1 : 0,
+          get_excel: importConfig.getExcelFile ? 1 : 0,
+          crop_dewarp: importConfig.edgeCorrection ? 1 : 0,
+          remove_watermark: importConfig.removeWatermark ? 1 : 0,
+          apply_chart: importConfig.edgeEnhancement ? 1 : 0,
+          
+          // PDF密码
+          pdf_pwd: importConfig.pdfPassword || undefined,
+        }
+      };
+
+      // 调用OCR识别接口
+      const apiResponse = await recognizeImage(recognizeParams);
+      console.log('重新上传OCR识别成功:', apiResponse);
+
+      // 检查API响应是否成功
+      if (apiResponse.code !== 200 || !apiResponse.result) {
+        // 标记识别失败
+        updateFileRecognitionStatusByImportConfig(selectedWorkspaceId, importConfig.id, '识别失败');
+        notification.error('识别失败', 'OCR识别失败，请检查网络连接和参数设置');
+        // 刷新文件列表
+        const refreshedFiles = getWorkspaceFiles(selectedWorkspaceId);
+        setCurrentFiles(refreshedFiles);
+        return;
+      }
+
+      // 将识别结果保存到缓存（覆盖原有结果）
+      const recognitionResult: IOcrRecognitionResult = {
+        id: recognizeParams.id,
+        config: importConfig,
+        result: apiResponse.result,
+        timestamp: new Date().toISOString(),
+      };
+
+      // 使用专用的存储工具保存结果（会自动覆盖）
+      saveOcrResult(recognitionResult);
+
+      // 标记识别完成
+      updateFileRecognitionStatusByImportConfig(selectedWorkspaceId, importConfig.id, '识别成功');
+      
+      console.log('重新上传识别结果已保存到缓存:', recognitionResult);
+      notification.success('重新识别完成', '文件重新识别完成，结果已保存到缓存！字段核对状态已重置，可在字段识别页面重新核对。');
+      
+      // 刷新文件列表以显示更新后的状态
+      const refreshedFiles = getWorkspaceFiles(selectedWorkspaceId);
+      setCurrentFiles(refreshedFiles);
+
+    } catch (error) {
+      console.error('重新上传OCR识别失败:', error);
+      // 标记识别失败
+      if (file.importConfigId) {
+        updateFileRecognitionStatusByImportConfig(selectedWorkspaceId, file.importConfigId, '识别失败');
+      }
+      notification.error('识别失败', 'OCR识别失败，请检查网络连接和参数设置');
+      
+      // 刷新文件列表
+      const refreshedFiles = getWorkspaceFiles(selectedWorkspaceId);
+      setCurrentFiles(refreshedFiles);
+    }
+  }, [selectedWorkspaceId]);
+
   return (
     <div style={styles_js.container}>
       {/* 左侧工作空间列表 */}
@@ -292,6 +428,7 @@ export default function WorkspaceManagement() {
           onUpdateImportConfig={handleUpdateImportConfig}
           onFileClick={handleFileClick}
           onFileListRefresh={handleFileListRefresh}
+          onReuploadFile={handleReuploadFile}
         />
       </div>
 

@@ -53,7 +53,7 @@ export default function WorkspaceList({
       <div className={styles.header}>
         <h2 className={styles.title}>工作空间</h2>
         <button className={styles.addButton} onClick={onAddWorkspace} title="新增工作空间">
-          ➕
+          新增
         </button>
       </div>
 
@@ -83,7 +83,7 @@ export default function WorkspaceList({
               <>
                 <div className={styles.emptyIcon}>📁</div>
                 <div className={styles.emptyText}>暂无工作空间</div>
-                <div className={styles.emptyHint}>点击右上角"➕"按钮创建第一个工作空间</div>
+                <div className={styles.emptyHint}>点击右上角"新增"按钮创建第一个工作空间</div>
               </>
             )}
           </div>
@@ -112,7 +112,7 @@ export default function WorkspaceList({
                     onClick={(e) => handleDeleteWorkspace(e, workspace.id)}
                     title="删除工作空间"
                   >
-                    🗑️
+                    删除
                   </button>
                 )}
               </div>

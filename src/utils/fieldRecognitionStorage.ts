@@ -316,3 +316,42 @@ export function getCurrentImage(fileId?: string): IRecognitionImage | null {
   const images = getRecognitionImages(fileId);
   return images.length > 0 ? images[0] : null;
 } 
+
+// 重置指定文件的字段核对状态
+export function resetFieldConfirmationStatus(fileId: string): void {
+  try {
+    console.log('[FieldRecognitionStorage] 开始重置字段核对状态:', { fileId });
+    
+    const data = localStorage.getItem(getFieldKey(fileId));
+    if (!data) {
+      console.log('[FieldRecognitionStorage] 文件没有字段数据，无需重置');
+      return;
+    }
+    
+    const parsedData = JSON.parse(data);
+    const fields = parsedData.fields || [];
+    
+    if (fields.length === 0) {
+      console.log('[FieldRecognitionStorage] 字段列表为空，无需重置');
+      return;
+    }
+    
+    // 重置所有字段的核对状态
+    const resetFields = fields.map((field: any) => ({
+      ...field,
+      isConfirmed: false
+    }));
+    
+    // 保存重置后的字段数据
+    const resetData = { fields: resetFields };
+    saveFieldRecognitionData(resetData, fileId);
+    
+    console.log('[FieldRecognitionStorage] 字段核对状态重置完成:', {
+      fileId,
+      totalFields: fields.length,
+      resetFields: resetFields.length
+    });
+  } catch (error) {
+    console.error('[FieldRecognitionStorage] 重置字段核对状态失败:', error);
+  }
+} 

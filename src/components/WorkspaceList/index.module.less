@@ -25,19 +25,19 @@
 }
 
 .addButton {
-  width: 28px;
-  height: 28px;
+  padding: 4px 8px;
   border: 1px solid #1890ff;
   border-radius: 4px;
   background-color: #fff;
   color: #1890ff;
-  font-size: 14px;
+  font-size: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   outline: none;
+  white-space: nowrap;
   
   &:hover {
     background-color: #1890ff;
@@ -205,24 +205,25 @@
 }
 
 .deleteButton {
-  width: 24px;
-  height: 24px;
-  border: none;
+  padding: 2px 6px;
+  border: 1px solid #ff4d4f;
   border-radius: 4px;
-  background-color: rgba(255, 77, 79, 0.1);
+  background-color: #fff;
   color: #ff4d4f;
-  font-size: 12px;
+  font-size: 11px;
   cursor: pointer;
   transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   outline: none;
+  white-space: nowrap;
   
   &:hover {
     background-color: #ff4d4f;
     color: #fff;
-    transform: scale(1.1);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(255, 77, 79, 0.3);
   }
   
   &:focus {
