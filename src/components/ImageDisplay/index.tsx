@@ -279,7 +279,7 @@ export default function ImageDisplay({
             缩小
           </button>
           <button className={styles.toolButton} onClick={resetView} title="重置">
-            ↺
+            重置
           </button>
         </div>
         

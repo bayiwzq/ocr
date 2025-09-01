@@ -40,6 +40,7 @@ const styles_js = {
     minWidth: '250px',
     display: 'flex',
     flexDirection: 'column',
+    height: '100%',
   } as React.CSSProperties,
   rightPanel: {
     flex: '0 0 80%', // 8/10 = 80%
@@ -73,9 +74,12 @@ export default function WorkspaceManagement() {
       // 初始化工作空间文件数据（如果没有的话）
       initWorkspaceFiles(selectedWorkspaceId);
       
-      // 加载文件数据
+      // 加载文件数据并按上传日期倒序排列
       const files = getWorkspaceFiles(selectedWorkspaceId);
-      setCurrentFiles(files);
+      const sortedFiles = files.sort((a, b) => 
+        new Date(b.uploadDate).getTime() - new Date(a.uploadDate).getTime()
+      );
+      setCurrentFiles(sortedFiles);
     } else {
       setCurrentFiles([]);
     }
@@ -261,10 +265,13 @@ export default function WorkspaceManagement() {
     
     try {
       console.log('开始刷新文件列表，工作空间ID:', selectedWorkspaceId);
-      // 重新加载文件列表
+      // 重新加载文件列表并按上传日期倒序排列
       const updatedFiles = getWorkspaceFiles(selectedWorkspaceId);
-      console.log('刷新后的文件列表:', updatedFiles);
-      setCurrentFiles(updatedFiles);
+      const sortedFiles = updatedFiles.sort((a, b) => 
+        new Date(b.uploadDate).getTime() - new Date(a.uploadDate).getTime()
+      );
+      console.log('刷新后的文件列表:', sortedFiles);
+      setCurrentFiles(sortedFiles);
       console.log('文件列表状态已更新');
     } catch (error) {
       console.error('Failed to refresh file list:', error);

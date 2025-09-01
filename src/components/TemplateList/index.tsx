@@ -78,7 +78,7 @@ export default function TemplateList({
           onClick={onAddTemplate}
           title="新增模板"
         >
-          ➕
+          新增
         </button>
       </div>
       
@@ -101,14 +101,14 @@ export default function TemplateList({
                 onClick={(e) => handleUploadClick(template.id, e)}
                 title="上传样本图片"
               >
-                📤
+                上传
               </button>
               <button
                 className={styles.deleteButton}
                 onClick={(e) => handleDeleteClick(template.id, e)}
                 title="删除模板"
               >
-                🗑️
+                删除
               </button>
             </div>
           </div>

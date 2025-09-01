@@ -149,18 +149,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  border: none;
-  border-radius: 4px;
-  background-color: transparent;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  max-width: 20px;
+  max-height: 20px;
+  border: 2px solid #d9d9d9;
+  border-radius: 50%;
+  background-color: #fff;
   cursor: pointer;
   opacity: 0;
   transform: translateX(8px);
   transition: all 0.2s ease;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 0;
+  line-height: 1;
   
   &:hover {
-    background-color: #fff2f0;
+    border-color: #ff4d4f;
     transform: scale(1.1) translateX(0);
   }
   
@@ -171,8 +179,6 @@
 
 .fieldDeleteButton {
   &:hover {
-    background-color: #fff1f0;
-    
     .deleteIcon {
       color: #ff4d4f;
     }
@@ -181,17 +187,16 @@
 
 .valueDeleteButton {
   &:hover {
-    background-color: #fff7e6;
-    
     .deleteIcon {
-      color: #fa8c16;
+      color: #ff4d4f;
     }
   }
 }
 
 .deleteIcon {
   font-size: 12px;
-  color: #bfbfbf;
+  color: #d9d9d9;
+  font-weight: bold;
   transition: color 0.2s ease;
 }
 

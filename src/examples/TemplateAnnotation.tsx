@@ -645,7 +645,7 @@ export default function TemplateAnnotation() {
       />
 
       {/* 中间图片标注区域 */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }} ref={viewContainerRef}>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: '100%' }} ref={viewContainerRef}>
         {/* 工具栏 */}
         <Toolbar
           scale={scale}

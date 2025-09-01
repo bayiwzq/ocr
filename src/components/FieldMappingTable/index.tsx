@@ -67,7 +67,7 @@ export default function FieldMappingTable({
                         onClick={(e) => handleFieldDelete(e, mapping.fieldName)}
                         title="删除此字段及其映射值"
                       >
-                        <span className={styles.deleteIcon}>🗑️</span>
+                        <span className={styles.deleteIcon}>x</span>
                       </button>
                     </div>
                   </td>
@@ -84,7 +84,7 @@ export default function FieldMappingTable({
                             onClick={(e) => handleValueDelete(e, mapping.fieldName)}
                             title="删除此映射值"
                           >
-                            <span className={styles.deleteIcon}>🗑️</span>
+                            <span className={styles.deleteIcon}>x</span>
                           </button>
                         </>
                       ) : (

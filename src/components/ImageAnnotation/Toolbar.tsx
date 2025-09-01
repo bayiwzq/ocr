@@ -29,8 +29,8 @@ export default function Toolbar({
   onZoomOut,
   onRotateLeft,
   onRotateRight,
-  onReset,
-  onFitToWidth,
+  onReset: _onReset,
+  onFitToWidth: _onFitToWidth,
   onAnnotationModeChange,
 }: IToolbarProps) {
   // 检测操作系统并显示相应的快捷键提示
@@ -110,24 +110,6 @@ export default function Toolbar({
           <span className={styles.icon}>↷</span>
         </button>
       </div>
-
-      <div className={styles.toolGroup}>
-        <button
-          className={styles.toolButton}
-          onClick={onFitToWidth}
-          title="适应宽度"
-        >
-          <span className={styles.icon}>⟷</span>
-        </button>
-        <button
-          className={styles.toolButton}
-          onClick={onReset}
-          title="重置"
-        >
-          <span className={styles.icon}>⌂</span>
-        </button>
-      </div>
-
       <div className={styles.helpText}>
         拖动图片：{dragKeyHint}
       </div>
