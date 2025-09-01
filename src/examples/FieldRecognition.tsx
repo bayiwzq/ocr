@@ -459,8 +459,10 @@ export default function FieldRecognition({ selectedFile }: IFieldRecognitionProp
     if (selectedFile?.importConfigId && selectedFile?.workspaceId) {
       const importConfig = getImportConfigById(selectedFile.workspaceId, selectedFile.importConfigId);
       const templateId = importConfig?.templateId || null;
+      console.log('templateId', templateId);
       if (templateId) {
         const alertRule = getAlertRuleByTemplateId(templateId);
+        console.log('alertRule', alertRule);
         if (alertRule) {
           setFields(prev => prev.map(f => {
             if (f.id !== fieldId) return f;

@@ -9,7 +9,7 @@ export interface IConditionComponentProps {
   onDelete: (conditionId: string) => void;
 }
 
-const OPERATOR_OPTIONS: ConditionOperator[] = ['包含', '不包含', '等于', '不等于', '为空'];
+const OPERATOR_OPTIONS: ConditionOperator[] = ['包含', '不包含', '等于', '不等于', '为空', '不为空'];
 
 export default function ConditionComponent({
   condition,
@@ -44,7 +44,7 @@ export default function ConditionComponent({
 
 
 
-  const isValueRequired = condition.operator !== '为空';
+  const isValueRequired = condition.operator !== '为空' && condition.operator !== '不为空';
 
   return (
     <div className={styles.conditionComponent}>

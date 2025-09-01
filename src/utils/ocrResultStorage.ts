@@ -97,7 +97,7 @@ export function validateFieldValue(fieldName: string, value: string, alertRule: 
 } {
   const warnings: string[] = [];
   
-  if (!alertRule || !fieldName || !value) {
+  if (!alertRule || !fieldName) {
     return { isValid: true, warnings: [] };
   }
   
@@ -148,6 +148,12 @@ export function validateFieldValue(fieldName: string, value: string, alertRule: 
           conditionPassed = !value || value.trim() === '';
           if (!conditionPassed) {
             groupWarnings.push('值应为空');
+          }
+          break;
+        case '不为空':
+          conditionPassed = value !== '' && value !== undefined && value !== null && value.trim() !== '';
+          if (!conditionPassed) {
+            groupWarnings.push('值不应为空');
           }
           break;
         default:
