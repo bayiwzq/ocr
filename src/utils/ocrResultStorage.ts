@@ -156,6 +156,18 @@ export function validateFieldValue(fieldName: string, value: string, alertRule: 
             groupWarnings.push('值不应为空');
           }
           break;
+        case '固定值':
+          const fixedValues = condition.values || [];
+          if (fixedValues.length === 0) {
+            conditionPassed = false;
+            groupWarnings.push('请先配置固定值');
+          } else {
+            conditionPassed = fixedValues.includes(value);
+            if (!conditionPassed) {
+              groupWarnings.push(`值必须是以下之一: ${fixedValues.join(', ')}`);
+            }
+          }
+          break;
         default:
           conditionPassed = true;
       }

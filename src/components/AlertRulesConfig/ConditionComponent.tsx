@@ -9,7 +9,7 @@ export interface IConditionComponentProps {
   onDelete: (conditionId: string) => void;
 }
 
-const OPERATOR_OPTIONS: ConditionOperator[] = ['包含', '不包含', '等于', '不等于', '为空', '不为空'];
+const OPERATOR_OPTIONS: ConditionOperator[] = ['包含', '不包含', '等于', '不等于', '为空', '不为空', '固定值'];
 
 export default function ConditionComponent({
   condition,
@@ -17,6 +17,7 @@ export default function ConditionComponent({
   onDelete,
 }: IConditionComponentProps) {
   const [showError, setShowError] = useState(false);
+  const [inputValue, setInputValue] = useState('');
 
   // 更新操作符
   const handleOperatorChange = useCallback((event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -25,7 +26,7 @@ export default function ConditionComponent({
     onUpdate(updatedCondition);
   }, [condition, onUpdate]);
 
-  // 更新值
+  // 更新普通值
   const handleValueChange = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
     const updatedCondition = { ...condition, value };
@@ -37,14 +38,48 @@ export default function ConditionComponent({
     }
   }, [condition, onUpdate, showError]);
 
+  // 处理固定值的输入
+  const handleFixedValueInputChange = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
+    setInputValue(event.target.value);
+  }, []);
+
+  // 处理固定值的回车键
+  const handleFixedValueKeyPress = useCallback((event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      const value = inputValue.trim();
+      if (value) {
+        const currentValues = condition.values || [];
+        if (!currentValues.includes(value)) {
+          const updatedCondition = {
+            ...condition,
+            values: [...currentValues, value]
+          };
+          onUpdate(updatedCondition);
+        }
+        setInputValue('');
+      }
+    }
+  }, [inputValue, condition, onUpdate]);
+
+  // 删除固定值
+  const handleRemoveFixedValue = useCallback((valueToRemove: string) => {
+    const currentValues = condition.values || [];
+    const updatedValues = currentValues.filter(v => v !== valueToRemove);
+    const updatedCondition = {
+      ...condition,
+      values: updatedValues
+    };
+    onUpdate(updatedCondition);
+  }, [condition, onUpdate]);
+
   // 删除条件
   const handleDelete = useCallback(() => {
     onDelete(condition.id);
   }, [condition.id, onDelete]);
 
-
-
   const isValueRequired = condition.operator !== '为空' && condition.operator !== '不为空';
+  const isFixedValue = condition.operator === '固定值';
 
   return (
     <div className={styles.conditionComponent}>
@@ -61,7 +96,7 @@ export default function ConditionComponent({
           ))}
         </select>
 
-        {isValueRequired && (
+        {isValueRequired && !isFixedValue && (
           <input
             type="text"
             className={classNames(styles.valueInput, {
@@ -71,6 +106,37 @@ export default function ConditionComponent({
             onChange={handleValueChange}
             placeholder="请输入值"
           />
+        )}
+
+        {isFixedValue && (
+          <div className={styles.fixedValueContainer}>
+            <input
+              type="text"
+              className={classNames(styles.valueInput, {
+                [styles.error]: showError
+              })}
+              value={inputValue}
+              onChange={handleFixedValueInputChange}
+              onKeyPress={handleFixedValueKeyPress}
+              placeholder="输入值后按回车添加"
+            />
+            {(condition.values || []).length > 0 && (
+              <div className={styles.fixedValueTags}>
+                {(condition.values || []).map((value, index) => (
+                  <span key={index} className={styles.fixedValueTag}>
+                    {value}
+                    <button
+                      type="button"
+                      className={styles.removeTagButton}
+                      onClick={() => handleRemoveFixedValue(value)}
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
         )}
 
         <button
@@ -89,4 +155,4 @@ export default function ConditionComponent({
       )}
     </div>
   );
-} 
+}

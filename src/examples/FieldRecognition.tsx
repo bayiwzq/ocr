@@ -411,6 +411,46 @@ export default function FieldRecognition({ selectedFile }: IFieldRecognitionProp
 
   // 处理字段确认
   const handleConfirmField = useCallback((fieldId: string) => {
+    // 获取当前字段
+    const currentField = fields.find(f => f.id === fieldId);
+    if (!currentField) return;
+
+    // 获取模板与规则，针对该字段做校验
+    if (selectedFile?.importConfigId && selectedFile?.workspaceId) {
+      const importConfig = getImportConfigById(selectedFile.workspaceId, selectedFile.importConfigId);
+      const templateId = importConfig?.templateId || null;
+      if (templateId) {
+        const alertRule = getAlertRuleByTemplateId(templateId);
+        if (alertRule) {
+          const { isValid, warnings } = validateFieldValue(currentField.annotationName, currentField.currentValue || '', alertRule);
+          if (isValid) {
+            // 符合规则，标记为绿色并确认
+            setFields(prevFields => 
+              prevFields.map(field => 
+                field.id === fieldId 
+                  ? { ...field, isConfirmed: true, hasWarning: false, warnings: [] }
+                  : field
+              )
+            );
+            confirmField(fieldId, selectedFile?.id);
+            notification.success('字段确认', '字段值符合规则，已确认');
+          } else {
+            // 不符合规则，显示预警
+            setFields(prevFields => 
+              prevFields.map(field => 
+                field.id === fieldId 
+                  ? { ...field, isConfirmed: false, hasWarning: true, warnings: warnings && warnings.length ? warnings : ['未通过规则校验'] }
+                  : field
+              )
+            );
+            notification.warning('规则校验失败', warnings && warnings.length ? warnings.join(', ') : '字段值不符合规则');
+          }
+          return;
+        }
+      }
+    }
+    
+    // 无规则情况下默认确认
     setFields(prevFields => 
       prevFields.map(field => 
         field.id === fieldId 
@@ -419,8 +459,7 @@ export default function FieldRecognition({ selectedFile }: IFieldRecognitionProp
       )
     );
     confirmField(fieldId, selectedFile?.id);
-  }, [selectedFile?.id]);
-
+  }, [selectedFile?.id, fields]);
   // 处理字段列表变更（如删除字段）
   const handleFieldsChange = useCallback((updatedFields: IFieldRecognitionItem[]) => {
     setFields(updatedFields);
