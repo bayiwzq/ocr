@@ -7,14 +7,18 @@ export interface IConditionComponentProps {
   condition: ICondition;
   onUpdate: (updatedCondition: ICondition) => void;
   onDelete: (conditionId: string) => void;
+  availableFields?: string[]; // 新增：可用的字段名称列表，用于关联字段
 }
 
-const OPERATOR_OPTIONS: ConditionOperator[] = ['包含', '不包含', '等于', '不等于', '为空', '不为空', '固定值'];
+const OPERATOR_OPTIONS: ConditionOperator[] = [
+  '包含', '不包含', '等于', '不等于', '为空', '不为空', '固定值', '只可为数字', '只可为英文', '长度'
+];
 
 export default function ConditionComponent({
   condition,
   onUpdate,
   onDelete,
+  availableFields = [],
 }: IConditionComponentProps) {
   const [showError, setShowError] = useState(false);
   const [inputValue, setInputValue] = useState('');
@@ -73,13 +77,30 @@ export default function ConditionComponent({
     onUpdate(updatedCondition);
   }, [condition, onUpdate]);
 
+  // 处理关联字段选择
+  const handleRelatedFieldChange = useCallback((event: React.ChangeEvent<HTMLSelectElement>) => {
+    const selectedFieldId = event.target.value;
+    const updatedCondition = {
+      ...condition,
+      relatedFieldId: selectedFieldId
+    };
+    onUpdate(updatedCondition);
+  }, [condition, onUpdate]);
+
   // 删除条件
   const handleDelete = useCallback(() => {
     onDelete(condition.id);
   }, [condition.id, onDelete]);
 
-  const isValueRequired = condition.operator !== '为空' && condition.operator !== '不为空';
+  // 判断是否需要显示输入框
+  const isValueRequired = condition.operator !== '为空' && 
+                         condition.operator !== '不为空' && 
+                         condition.operator !== '只可为数字' && 
+                         condition.operator !== '只可为英文';
+  
   const isFixedValue = condition.operator === '固定值';
+  const isLength = condition.operator === '长度';
+  const isRelatedField = typeof condition.relatedFieldId !== 'undefined';
 
   return (
     <div className={styles.conditionComponent}>
@@ -96,7 +117,24 @@ export default function ConditionComponent({
           ))}
         </select>
 
-        {isValueRequired && !isFixedValue && (
+        {/* 关联字段下拉框 */}
+        {isRelatedField && (
+          <select
+            className={styles.relatedFieldSelect}
+            value={condition.relatedFieldId || ''}
+            onChange={handleRelatedFieldChange}
+          >
+            <option value="">请选择关联字段</option>
+            {availableFields.map(fieldName => (
+              <option key={fieldName} value={fieldName}>
+                {fieldName}
+              </option>
+            ))}
+          </select>
+        )}
+
+        {/* 普通值输入框 */}
+        {isValueRequired && !isFixedValue && !isLength && !isRelatedField && (
           <input
             type="text"
             className={classNames(styles.valueInput, {
@@ -108,6 +146,21 @@ export default function ConditionComponent({
           />
         )}
 
+        {/* 长度值输入框 */}
+        {isLength && (
+          <input
+            type="number"
+            className={classNames(styles.valueInput, {
+              [styles.error]: showError
+            })}
+            value={condition.value}
+            onChange={handleValueChange}
+            placeholder="请输入长度值"
+            min="0"
+          />
+        )}
+
+        {/* 固定值输入框 */}
         {isFixedValue && (
           <div className={styles.fixedValueContainer}>
             <input

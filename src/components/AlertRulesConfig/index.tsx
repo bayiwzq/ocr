@@ -185,9 +185,9 @@ export default function AlertRulesConfig({
                         ruleGroup={ruleGroup}
                         onUpdate={handleUpdateRuleGroup}
                         onDelete={handleDeleteRuleGroup}
+                        availableFields={valueFields}
                       />
                     </div>
-                    {/* 在规则组之间添加"或者"分隔符 */}
                     {index < filteredGroups.length - 1 && (
                       <div className={styles.orSeparator}></div>
                     )}

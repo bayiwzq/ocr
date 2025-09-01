@@ -91,7 +91,7 @@ function sortOcrFieldsByPosition(fields: Array<{ pos: number[]; text: string }>)
 }
 
 // 辅助函数：验证字段值是否符合规则
-export function validateFieldValue(fieldName: string, value: string, alertRule: IAlertRule | null): {
+export function validateFieldValue(fieldName: string, value: string, alertRule: IAlertRule | null, context?: Record<string, string>): {
   isValid: boolean;
   warnings: string[];
 } {
@@ -119,57 +119,164 @@ export function validateFieldValue(fieldName: string, value: string, alertRule: 
     for (const condition of ruleGroup.conditions) {
       let conditionPassed = false;
       
-      switch (condition.operator) {
-        case '包含':
-          conditionPassed = value.includes(condition.value);
-          if (!conditionPassed) {
-            groupWarnings.push(`值应包含"${condition.value}"`);
-          }
-          break;
-        case '不包含':
-          conditionPassed = !value.includes(condition.value);
-          if (!conditionPassed) {
-            groupWarnings.push(`值不应包含"${condition.value}"`);
-          }
-          break;
-        case '等于':
-          conditionPassed = value === condition.value;
-          if (!conditionPassed) {
-            groupWarnings.push(`值应等于"${condition.value}"`);
-          }
-          break;
-        case '不等于':
-          conditionPassed = value !== condition.value;
-          if (!conditionPassed) {
-            groupWarnings.push(`值不应等于"${condition.value}"`);
-          }
-          break;
-        case '为空':
-          conditionPassed = !value || value.trim() === '';
-          if (!conditionPassed) {
-            groupWarnings.push('值应为空');
-          }
-          break;
-        case '不为空':
-          conditionPassed = value !== '' && value !== undefined && value !== null && value.trim() !== '';
-          if (!conditionPassed) {
-            groupWarnings.push('值不应为空');
-          }
-          break;
-        case '固定值':
-          const fixedValues = condition.values || [];
-          if (fixedValues.length === 0) {
-            conditionPassed = false;
-            groupWarnings.push('请先配置固定值');
-          } else {
-            conditionPassed = fixedValues.includes(value);
+      // 如果是关联字段条件，获取关联字段的值
+      if (condition.relatedFieldId && context) {
+        const relatedValue = context[condition.relatedFieldId] || '';
+        
+        switch (condition.operator) {
+          case '包含':
+            conditionPassed = value.includes(relatedValue);
             if (!conditionPassed) {
-              groupWarnings.push(`值必须是以下之一: ${fixedValues.join(', ')}`);
+              groupWarnings.push(`值应包含关联字段"${condition.relatedFieldId}"的值"${relatedValue}"`);
             }
-          }
-          break;
-        default:
-          conditionPassed = true;
+            break;
+          case '不包含':
+            conditionPassed = !value.includes(relatedValue);
+            if (!conditionPassed) {
+              groupWarnings.push(`值不应包含关联字段"${condition.relatedFieldId}"的值"${relatedValue}"`);
+            }
+            break;
+          case '等于':
+            conditionPassed = value === relatedValue;
+            if (!conditionPassed) {
+              groupWarnings.push(`值应等于关联字段"${condition.relatedFieldId}"的值"${relatedValue}"`);
+            }
+            break;
+          case '不等于':
+            conditionPassed = value !== relatedValue;
+            if (!conditionPassed) {
+              groupWarnings.push(`值不应等于关联字段"${condition.relatedFieldId}"的值"${relatedValue}"`);
+            }
+            break;
+          case '为空':
+            conditionPassed = !relatedValue || relatedValue.trim() === '';
+            if (!conditionPassed) {
+              groupWarnings.push(`关联字段"${condition.relatedFieldId}"应为空`);
+            }
+            break;
+          case '不为空':
+            conditionPassed = relatedValue !== '' && relatedValue !== undefined && relatedValue !== null && relatedValue.trim() !== '';
+            if (!conditionPassed) {
+              groupWarnings.push(`关联字段"${condition.relatedFieldId}"不应为空`);
+            }
+            break;
+          case '固定值':
+            const fixedValues = condition.values || [];
+            if (fixedValues.length === 0) {
+              conditionPassed = false;
+              groupWarnings.push('请先配置固定值');
+            } else {
+              conditionPassed = fixedValues.includes(relatedValue);
+              if (!conditionPassed) {
+                groupWarnings.push(`关联字段"${condition.relatedFieldId}"的值必须是以下之一: ${fixedValues.join(', ')}`);
+              }
+            }
+            break;
+          case '只可为数字':
+            conditionPassed = /^[0-9]+$/.test(relatedValue);
+            if (!conditionPassed) {
+              groupWarnings.push(`关联字段"${condition.relatedFieldId}"的值只能包含数字`);
+            }
+            break;
+          case '只可为英文':
+            conditionPassed = /^[A-Za-z]+$/.test(relatedValue);
+            if (!conditionPassed) {
+              groupWarnings.push(`关联字段"${condition.relatedFieldId}"的值只能包含英文字母`);
+            }
+            break;
+          case '长度':
+            const lengthValue = parseInt(condition.value);
+            if (isNaN(lengthValue)) {
+              conditionPassed = false;
+              groupWarnings.push('请配置有效的长度值');
+            } else {
+              conditionPassed = relatedValue.length === lengthValue;
+              if (!conditionPassed) {
+                groupWarnings.push(`关联字段"${condition.relatedFieldId}"的值长度必须为 ${lengthValue}，当前长度为 ${relatedValue.length}`);
+              }
+            }
+            break;
+          default:
+            conditionPassed = true;
+        }
+      } else {
+        // 普通条件校验（非关联字段）
+        switch (condition.operator) {
+          case '包含':
+            conditionPassed = value.includes(condition.value);
+            if (!conditionPassed) {
+              groupWarnings.push(`值应包含"${condition.value}"`);
+            }
+            break;
+          case '不包含':
+            conditionPassed = !value.includes(condition.value);
+            if (!conditionPassed) {
+              groupWarnings.push(`值不应包含"${condition.value}"`);
+            }
+            break;
+          case '等于':
+            conditionPassed = value === condition.value;
+            if (!conditionPassed) {
+              groupWarnings.push(`值应等于"${condition.value}"`);
+            }
+            break;
+          case '不等于':
+            conditionPassed = value !== condition.value;
+            if (!conditionPassed) {
+              groupWarnings.push(`值不应等于"${condition.value}"`);
+            }
+            break;
+          case '为空':
+            conditionPassed = !value || value.trim() === '';
+            if (!conditionPassed) {
+              groupWarnings.push('值应为空');
+            }
+            break;
+          case '不为空':
+            conditionPassed = value !== '' && value !== undefined && value !== null && value.trim() !== '';
+            if (!conditionPassed) {
+              groupWarnings.push('值不应为空');
+            }
+            break;
+          case '固定值':
+            const fixedValues = condition.values || [];
+            if (fixedValues.length === 0) {
+              conditionPassed = false;
+              groupWarnings.push('请先配置固定值');
+            } else {
+              conditionPassed = fixedValues.includes(value);
+              if (!conditionPassed) {
+                groupWarnings.push(`值必须是以下之一: ${fixedValues.join(', ')}`);
+              }
+            }
+            break;
+          case '只可为数字':
+            conditionPassed = /^[0-9]+$/.test(value);
+            if (!conditionPassed) {
+              groupWarnings.push('值只能包含数字');
+            }
+            break;
+          case '只可为英文':
+            conditionPassed = /^[A-Za-z]+$/.test(value);
+            if (!conditionPassed) {
+              groupWarnings.push('值只能包含英文字母');
+            }
+            break;
+          case '长度':
+            const lengthValue = parseInt(condition.value);
+            if (isNaN(lengthValue)) {
+              conditionPassed = false;
+              groupWarnings.push('请配置有效的长度值');
+            } else {
+              conditionPassed = value.length === lengthValue;
+              if (!conditionPassed) {
+                groupWarnings.push(`值长度必须为 ${lengthValue}，当前长度为 ${value.length}`);
+              }
+            }
+            break;
+          default:
+            conditionPassed = true;
+        }
       }
       
       if (!conditionPassed) {
@@ -557,8 +664,6 @@ export function extractFieldsFromOcrResult(ocrResult: IOcrRecognitionResult): Ar
             
             // 根据需求2：如果没有关联的值标注，则留空
             const finalValue = relatedValueAnnotation ? valueText : '';
-            const validation = validateFieldValue(fieldAnnotation.fieldName || '', finalValue, alertRule);
-            console.log('[OCR匹配] 校验结果', { field: fieldAnnotation.fieldName, finalValue, isValid: validation.isValid, warnings: validation.warnings });
             
             // 创建字段识别项（字段和值的配对）
             fields.push({
@@ -567,8 +672,8 @@ export function extractFieldsFromOcrResult(ocrResult: IOcrRecognitionResult): Ar
               recognizedValue: finalValue,
               currentValue: finalValue,
               isConfirmed: false,
-              hasWarning: !validation.isValid, // 添加警告标记
-              warnings: validation.warnings,   // 添加警告信息
+              hasWarning: false, // 初始化为false，后续统一校验
+              warnings: [],      // 初始化为空数组，后续统一校验
               // 根据需求1：始终使用"标识为值"的标注框坐标（如果存在）
               annotationBox: relatedValueAnnotation ? (() => {
                 if (relatedValueAnnotation.shapeType === 'polygon' && relatedValueAnnotation.points) {
@@ -631,11 +736,34 @@ export function extractFieldsFromOcrResult(ocrResult: IOcrRecognitionResult): Ar
           recognizedValue: result.text,
           currentValue: result.text,
           isConfirmed: false,
+          hasWarning: false,
+          warnings: []
         });
       }
     }
 
-    console.log('最终提取的字段数量:', fields.length);
+    // 统一进行校验（所有字段都已处理完成）
+    if (alertRule && fields.length > 0) {
+      // 构建context对象，包含所有字段的当前值
+      const context: Record<string, string> = {};
+      fields.forEach(field => {
+        context[field.annotationName] = field.currentValue || '';
+      });
+
+      // 对每个字段进行校验
+      fields.forEach(field => {
+        const { isValid, warnings } = validateFieldValue(field.annotationName, field.currentValue || '', alertRule, context);
+        field.hasWarning = !isValid;
+        field.warnings = warnings;
+        console.log('[OCR匹配] 校验结果', { 
+          field: field.annotationName, 
+          value: field.currentValue, 
+          isValid, 
+          warnings 
+        });
+      });
+    }
+
     return fields;
   } catch (error) {
     console.error('Failed to extract fields from OCR result:', error);

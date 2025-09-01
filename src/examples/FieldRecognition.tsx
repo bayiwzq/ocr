@@ -177,23 +177,31 @@ export default function FieldRecognition({ selectedFile }: IFieldRecognitionProp
     const alertRule = getAlertRuleByTemplateId(templateId);
     if (!alertRule) return;
 
-    setFields(prev => prev.map(f => {
-      const value = (f.currentValue ?? '').toString();
-      const { isValid, warnings } = validateFieldValue(f.annotationName, value, alertRule);
-      if (!isValid) {
+    setFields(prev => {
+      // 构建context对象，包含所有字段的当前值
+      const context: Record<string, string> = {};
+      prev.forEach(field => {
+        context[field.annotationName] = field.currentValue || '';
+      });
+      
+      return prev.map(f => {
+        const value = (f.currentValue ?? '').toString();
+        const { isValid, warnings } = validateFieldValue(f.annotationName, value, alertRule, context);
+        if (!isValid) {
+          return {
+            ...f,
+            isConfirmed: false,
+            hasWarning: true,
+            warnings: warnings && warnings.length > 0 ? warnings : ['未通过规则校验']
+          };
+        }
         return {
           ...f,
-          isConfirmed: false,
-          hasWarning: true,
-          warnings: warnings && warnings.length > 0 ? warnings : ['未通过规则校验']
+          hasWarning: false,
+          warnings: []
         };
-      }
-      return {
-        ...f,
-        hasWarning: false,
-        warnings: []
-      };
-    }));
+      });
+    });
   }, [selectedFile, setFields]);
 
   // 计算统计数据
@@ -409,20 +417,25 @@ export default function FieldRecognition({ selectedFile }: IFieldRecognitionProp
     updateFieldValue(fieldId, newValue, selectedFile?.id);
   }, [selectedFile?.id]);
 
-  // 处理字段确认
+  // 确认字段值
   const handleConfirmField = useCallback((fieldId: string) => {
-    // 获取当前字段
     const currentField = fields.find(f => f.id === fieldId);
     if (!currentField) return;
 
-    // 获取模板与规则，针对该字段做校验
+    // 检查文件的导入配置和模板信息
     if (selectedFile?.importConfigId && selectedFile?.workspaceId) {
       const importConfig = getImportConfigById(selectedFile.workspaceId, selectedFile.importConfigId);
       const templateId = importConfig?.templateId || null;
       if (templateId) {
         const alertRule = getAlertRuleByTemplateId(templateId);
         if (alertRule) {
-          const { isValid, warnings } = validateFieldValue(currentField.annotationName, currentField.currentValue || '', alertRule);
+          // 构建context对象，包含所有字段的当前值
+          const context: Record<string, string> = {};
+          fields.forEach(field => {
+            context[field.annotationName] = field.currentValue || '';
+          });
+          
+          const { isValid, warnings } = validateFieldValue(currentField.annotationName, currentField.currentValue || '', alertRule, context);
           if (isValid) {
             // 符合规则，标记为绿色并确认
             setFields(prevFields => 
@@ -449,8 +462,8 @@ export default function FieldRecognition({ selectedFile }: IFieldRecognitionProp
         }
       }
     }
-    
-    // 无规则情况下默认确认
+
+    // 没有规则或找不到规则，直接确认
     setFields(prevFields => 
       prevFields.map(field => 
         field.id === fieldId 
@@ -503,19 +516,40 @@ export default function FieldRecognition({ selectedFile }: IFieldRecognitionProp
         const alertRule = getAlertRuleByTemplateId(templateId);
         console.log('alertRule', alertRule);
         if (alertRule) {
-          setFields(prev => prev.map(f => {
-            if (f.id !== fieldId) return f;
-            const { isValid, warnings } = validateFieldValue(f.annotationName, newValue, alertRule);
-            if (isValid) {
-              return { ...f, currentValue: newValue, isConfirmed: true, hasWarning: false, warnings: [] };
-            }
-            return { ...f, currentValue: newValue, isConfirmed: false, hasWarning: true, warnings: warnings && warnings.length ? warnings : ['未通过规则校验'] };
-          }));
+          setFields(prev => {
+            // 构建context对象，包含所有字段的当前值
+            const context: Record<string, string> = {};
+            prev.forEach(field => {
+              if (field.id === fieldId) {
+                context[field.annotationName] = newValue; // 使用新值
+              } else {
+                context[field.annotationName] = field.currentValue || '';
+              }
+            });
+            
+            return prev.map(f => {
+              if (f.id !== fieldId) return f;
+              const { isValid, warnings } = validateFieldValue(f.annotationName, newValue, alertRule, context);
+              if (isValid) {
+                return { ...f, currentValue: newValue, isConfirmed: true, hasWarning: false, warnings: [] };
+              }
+              return { ...f, currentValue: newValue, isConfirmed: false, hasWarning: true, warnings: warnings && warnings.length ? warnings : ['未通过规则校验'] };
+            });
+          });
           // 如果通过，则标记确认
+          const context: Record<string, string> = {};
+          fields.forEach(field => {
+            if (field.id === fieldId) {
+              context[field.annotationName] = newValue; // 使用新值
+            } else {
+              context[field.annotationName] = field.currentValue || '';
+            }
+          });
           const result = validateFieldValue(
             (fields.find(f => f.id === fieldId)?.annotationName) || '',
             newValue,
-            alertRule
+            alertRule,
+            context
           );
           if (result.isValid) {
             handleConfirmField(fieldId);
@@ -635,6 +669,36 @@ export default function FieldRecognition({ selectedFile }: IFieldRecognitionProp
     
     window.addEventListener('openStampEditDialog', handler as EventListener);
     return () => window.removeEventListener('openStampEditDialog', handler as EventListener);
+  }, []);
+
+  // 对字段进行校验（包含规则校验）
+  const validateWithRules = useCallback((templateId: string) => {
+    if (!templateId) return;
+
+    const alertRule = getAlertRuleByTemplateId(templateId);
+    if (!alertRule) return;
+
+    setFields(prev => {
+      // 构建context对象，包含所有字段的当前值
+      const context: Record<string, string> = {};
+      prev.forEach(field => {
+        context[field.annotationName] = field.currentValue || '';
+      });
+      
+      return prev.map(f => {
+        const value = (f.currentValue ?? '').toString();
+        const { isValid, warnings } = validateFieldValue(f.annotationName, value, alertRule, context);
+        if (!isValid) {
+          return {
+            ...f,
+            isConfirmed: false,
+            hasWarning: true,
+            warnings: warnings && warnings.length > 0 ? warnings : ['未通过规则校验']
+          };
+        }
+        return { ...f, hasWarning: false, warnings: [] };
+      });
+    });
   }, []);
 
   return (

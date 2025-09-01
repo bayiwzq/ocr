@@ -22,6 +22,7 @@ export interface IAnnotationRect {
   shapeType: 'rectangle' | 'polygon';
   fieldName?: string;
   relatedField?: string;
+  relatedFieldId?: string; // 新增：关联字段ID，用于关联字段条件
   markType: 'field' | 'value';
 }
 
@@ -38,13 +39,14 @@ export interface IFieldMapping {
 }
 
 // 预警规则相关类型
-export type ConditionOperator = '包含' | '不包含' | '等于' | '不等于' | '为空' | '不为空' | '固定值';
+export type ConditionOperator = '包含' | '不包含' | '等于' | '不等于' | '为空' | '不为空' | '固定值' | '只可为数字' | '只可为英文' | '长度';
 
 export interface ICondition {
   id: string;
   operator: ConditionOperator;
   value: string;
   values?: string[]; // 新增：支持多个固定值
+  relatedFieldId?: string; // 新增：关联字段ID，用于关联字段条件
 }
 
 export interface IRuleGroup {

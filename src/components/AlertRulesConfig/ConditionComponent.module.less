@@ -6,7 +6,7 @@
 .conditionRow {
   display: flex;
   gap: 0; /* 去掉元素间的间距 */
-  align-items: center;
+  align-items: flex-start; /* 改为顶部对齐，允许行高度自适应 */
   width: 100%; /* 确保条件行占满宽度 */
   flex-wrap: nowrap; /* 防止元素换行 */
   overflow: visible; /* 确保按钮可见 */
@@ -181,6 +181,17 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  /* 确保容器能够正确占用空间 */
+  min-height: 32px; /* 至少与输入框高度一致 */
+}
+
+.fixedValueContainer .valueInput {
+  flex: none;
+  margin-bottom: 4px;
+  /* 确保输入框与条件下拉框在同一行对齐 */
+  height: 32px;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .fixedValueTags {
@@ -188,6 +199,12 @@
   flex-wrap: wrap;
   gap: 4px;
   margin-top: 4px;
+  /* 正常占用空间，推动下方组件向下移动 */
+  min-height: 0;
+  /* 确保标签容器不影响父容器的flex布局 */
+  padding: 4px 0;
+  /* 确保标签能够正确推动下方组件 */
+  margin-bottom: 0;
 }
 
 .fixedValueTag {
@@ -222,5 +239,27 @@
   &:hover {
     background-color: #ff4d4f;
     transform: scale(1.1);
+  }
+}
+
+.relatedFieldSelect {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background-color: #fff;
+  font-size: 12px;
+  color: #262626;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:focus {
+    border-color: #1890ff;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+  }
+  
+  &:hover:not(:disabled) {
+    border-color: #40a9ff;
   }
 }
