@@ -20,6 +20,7 @@ interface IWorkspaceContentProps {
   onFileClick?: (file: IFile) => void;
   onFileListRefresh?: () => void; // 新增：文件列表刷新回调
   onReuploadFile?: (file: IFile) => void; // 新增：重新上传回调
+  reuploadLoadingMap?: Record<string, boolean>; // 新增：重新上传loading状态映射
   pageSize?: number;
 }
 
@@ -44,6 +45,7 @@ export default function WorkspaceContent({
   onFileClick,
   onFileListRefresh,
   onReuploadFile,
+  reuploadLoadingMap = {},
   pageSize = 10,
 }: IWorkspaceContentProps) {
   const [activeTab, setActiveTab] = useState<TabType>('all');
@@ -166,6 +168,7 @@ export default function WorkspaceContent({
           onViewImportConfig={handleViewImportConfig}
           onFileClick={onFileClick}
           onReuploadFile={handleReuploadFile}
+          reuploadLoadingMap={reuploadLoadingMap}
           pageSize={pageSize}
         />
       </div>

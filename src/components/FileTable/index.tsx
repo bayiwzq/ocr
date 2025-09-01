@@ -11,6 +11,7 @@ interface IFileTableProps {
   onViewImportConfig?: (file: IFile) => void;
   onFileClick?: (file: IFile) => void;
   onReuploadFile?: (file: IFile) => void; // 新增：重新上传回调
+  reuploadLoadingMap?: Record<string, boolean>; // 新增：重新上传loading状态映射
   pageSize?: number;
 }
 
@@ -21,6 +22,7 @@ export default function FileTable({
   onViewImportConfig,
   onFileClick,
   onReuploadFile,
+  reuploadLoadingMap = {},
   pageSize = 10,
 }: IFileTableProps) {
   // 翻页状态
@@ -183,9 +185,13 @@ export default function FileTable({
                       className={styles.actionButton}
                       onClick={() => handleReuploadFile(file)}
                       title="重新上传"
-                      disabled={!file.importConfigId}
+                      disabled={!file.importConfigId || reuploadLoadingMap[file.id]}
                     >
-                      重新上传
+                      {reuploadLoadingMap[file.id] ? (
+                        <span className={styles.loadingIcon}>⏳</span>
+                      ) : (
+                        '重新上传'
+                      )}
                     </button>
                     <button
                       className={classNames(styles.actionButton, styles.deleteButton)}

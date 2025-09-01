@@ -56,6 +56,7 @@ export default function WorkspaceManagement() {
   const [selectedWorkspaceId, setSelectedWorkspaceId] = useState<string | null>(null);
   const [currentFiles, setCurrentFiles] = useState<IFile[]>([]);
   const [createDialogVisible, setCreateDialogVisible] = useState(false);
+  const [reuploadLoadingMap, setReuploadLoadingMap] = useState<Record<string, boolean>>({});
 
   // 从缓存加载工作空间列表
   useEffect(() => {
@@ -285,6 +286,9 @@ export default function WorkspaceManagement() {
       return;
     }
 
+    // 设置loading状态
+    setReuploadLoadingMap(prev => ({ ...prev, [file.id]: true }));
+
     try {
       // 获取文件的导入配置
       const importConfig = getImportConfigById(selectedWorkspaceId, file.importConfigId);
@@ -407,6 +411,9 @@ export default function WorkspaceManagement() {
       // 刷新文件列表
       const refreshedFiles = getWorkspaceFiles(selectedWorkspaceId);
       setCurrentFiles(refreshedFiles);
+    } finally {
+      // 清除loading状态
+      setReuploadLoadingMap(prev => ({ ...prev, [file.id]: false }));
     }
   }, [selectedWorkspaceId]);
 
@@ -436,6 +443,7 @@ export default function WorkspaceManagement() {
           onFileClick={handleFileClick}
           onFileListRefresh={handleFileListRefresh}
           onReuploadFile={handleReuploadFile}
+          reuploadLoadingMap={reuploadLoadingMap}
         />
       </div>
 

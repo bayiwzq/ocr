@@ -246,6 +246,20 @@
   }
 }
 
+.loadingIcon {
+  animation: spin 1s linear infinite;
+  font-size: 14px;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .emptyTable {
   height: 100%;
   display: flex;
